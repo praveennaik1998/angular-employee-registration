@@ -1,0 +1,56 @@
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <h2>Employee Registration Form</h2>
+
+    <!--------Name-------->
+    <input type="text" formControlName="name" placeholder="Name" />
+    @if (registerForm.get('name')?.touched && registerForm.get('name')?.hasError('required')){
+        <p>Name is required</p>
+    }
+    @if(registerForm.get('name')?.hasError('minlength')){
+        <p>Name must be at least 3 characters long</p>
+    }
+    @if(registerForm.get('name')?.hasError('maxlength')){
+        <p>Name must be at most 20 characters long</p>
+    }
+
+    <!--------Email-------->
+    <input type="email" formControlName="email" placeholder="Email" />
+    @if(registerForm.get('email')?.touched && registerForm.get('email')?.invalid){
+        <p>Enter a valid email address</p>
+    }
+
+
+    <!--------Mobile-------->
+    <input type="text" formControlName="mobile" placeholder="Mobile" />
+    @if(registerForm.get('mobile')?.touched && registerForm.get('mobile')?.invalid){
+        <p>Enter a valid mobile number</p>
+    }
+
+    <!--------Age-------->
+    <input type="number" formControlName="age" placeholder="Age" />
+    @if(registerForm.get('age')?.touched && registerForm.get('age')?.invalid){
+        <p>Enter a valid age (18-60)</p>
+    }
+
+    <!--------Password-------->
+    <input type="password" formControlName="password" placeholder="Password" />
+    @if(registerForm.get('password')?.touched && registerForm.get('password')?.invalid){
+        <p>Password must have 8 characters, uppercase, lowercase, number and special character</p>
+    }
+
+    <!--------Confirm Password-------->
+    <input type="password" formControlName="confirmPassword" placeholder="Confirm Password" />
+    @if(registerForm.get('confirmPassword')?.touched && registerForm.hasError('passwordMismatch')){
+        <p>Passwords do not match</p>
+    }
+
+    <!--------Checkbox-------->
+    <input type="checkbox" formControlName="terms" />
+    <label>Accept Terms and Conditions</label>
+
+    <!--------Submit Button-------->
+    <button type="submit" [disabled]="registerForm.invalid">Register</button>
+
+    <!--------Reset Button-------->
+    <button type="button" (click)="resetForm()">Reset</button>
+</form>
